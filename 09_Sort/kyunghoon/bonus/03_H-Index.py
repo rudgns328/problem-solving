@@ -1,10 +1,6 @@
 def solution(citations):
-    answer = 0
-    c = len(citations)
-    for i in range(0, c + 1):
-        count = sum(1 for x in citations if x >= i)
-        if count >= i:
-            answer = i
-    
-    return answer
-
+    citations.sort(reverse=True)
+    for n in range(len(citations), 0, -1):
+        if citations[n - 1] >= n:
+            return n
+    return 0
